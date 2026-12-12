@@ -1,0 +1,20 @@
+extends: default
+configuration:
+  pageTitle: cumthxy 的个人博客
+  locale: zh-CN
+  baseUrl: cumthxy.github.io
+  analytics: null
+  theme:
+    fontOrigin: local
+    typography:
+      header: system-ui
+      body: system-ui
+      code: monospace
+plugins:
+  - source: "@quartz-community/footer"
+    options:
+      links:
+        GitHub: https://github.com/cumthxy
+        Discord Community: null
+  - source: "@quartz-community/og-image"
+    enabled: false
