@@ -48,12 +48,6 @@ article li {
 article img {
   border-radius: 4px;
 }
-article pre > code > [data-line]::before {
-  min-width: 3ch;
-  white-space: nowrap;
-  color: var(--gray);
-}
-
 body[data-slug="index"] {
   article blockquote {
     padding: 0;
@@ -153,4 +147,90 @@ body[data-slug="index"] {
 
 .page-title a {
   font-family: var(--headerFont);
+}
+
+// Keep the window chrome outside the horizontally scrolling code.
+article figure[data-rehype-pretty-code-figure] > pre[data-language] {
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+  border: 1px solid #41455e;
+  background: var(--shiki-dark-bg, #1a1b26);
+  box-shadow: 0 8px 20px #091a3024;
+  padding: 0;
+  margin: 1.5rem 0;
+
+  &::before {
+    content: attr(data-language);
+    display: block;
+    padding: 0 82px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+    font:
+      600 13px/42px system-ui,
+      sans-serif;
+    text-transform: capitalize;
+    color: #d4daf2;
+    background: #272938;
+    border-bottom: 1px solid #393d50;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 16px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff5f57;
+    box-shadow:
+      20px 0 #febc2e,
+      40px 0 #28c840;
+    pointer-events: none;
+  }
+
+  > .clipboard-button {
+    top: 4px;
+    right: 7px;
+    margin: 0;
+    padding: 9px;
+    opacity: 1;
+    color: #ced6f4;
+    background: transparent;
+    border: none;
+    > svg {
+      fill: currentColor;
+      filter: none;
+    }
+    &:hover,
+    &:focus-visible {
+      background: #414660;
+      color: white;
+    }
+    &:focus-visible {
+      outline: 2px solid #7aa2f7;
+    }
+  }
+
+  > code {
+    padding: 1rem 0;
+    line-height: 1.7;
+    scrollbar-color: #555d80 #1a1b26;
+    color-scheme: dark;
+
+    > [data-line] {
+      padding-right: 1rem;
+      &::before {
+        min-width: 3ch;
+        white-space: nowrap;
+        color: #929bbc;
+        padding: 0 0.6rem;
+        margin-right: 0.8rem;
+        border-right: 1px solid #353951;
+      }
+    }
+  }
 }

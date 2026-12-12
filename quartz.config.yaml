@@ -57,3 +57,10 @@ plugins:
       condition: not-index
   - source: "@quartz-community/tag-list"
     enabled: true
+  - source: "@quartz-community/syntax-highlighting"
+    options:
+      theme:
+        light: tokyo-night
+        dark: tokyo-night
+      keepBackground: true
+      clipboard: true
