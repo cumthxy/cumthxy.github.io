@@ -6,23 +6,6 @@ configuration:
   analytics: null
   theme:
     fontOrigin: local
-    colors:
-      lightMode:
-        light: "#f6f4ed"
-        lightgray: "#d8dfd9"
-        gray: "#576e6c"
-        darkgray: "#364c4c"
-        dark: "#143d40"
-        secondary: "#096962"
-        tertiary: "#a54726"
-      darkMode:
-        light: "#102527"
-        lightgray: "#30494a"
-        gray: "#a2bdb7"
-        darkgray: "#d2dfdb"
-        dark: "#f3f5eb"
-        secondary: "#8edccd"
-        tertiary: "#ffb588"
     typography:
       header: system-ui
       body: system-ui
@@ -37,3 +20,16 @@ plugins:
     enabled: false
   - source: "@quartz-community/note-properties"
     enabled: false
+  - source: "@quartz-themes/core"
+    enabled: true
+    options:
+      theme: Catppuccin
+      version: "0.4.52"
+      mode: both
+      styleSettings:
+        catppuccin-theme-settings@@catppuccin-theme-dark: ctp-mocha
+  - source: "@quartz-community/syntax-highlighting"
+    options:
+      theme:
+        light: catppuccin-latte
+        dark: catppuccin-mocha
