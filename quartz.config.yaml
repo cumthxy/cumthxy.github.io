@@ -1,11 +1,32 @@
 extends: default
 configuration:
-  pageTitle: cumthxy 的个人博客
+  pageTitle: cumthxy
   locale: zh-CN
   baseUrl: cumthxy.github.io
   analytics: null
   theme:
     fontOrigin: local
+    colors:
+      lightMode:
+        light: "#f6efdf"
+        lightgray: "#dfd4bb"
+        gray: "#796d59"
+        darkgray: "#294369"
+        dark: "#142c50"
+        secondary: "#204c79"
+        tertiary: "#b64026"
+        highlight: "#c8482b12"
+        textHighlight: "#f4c84b88"
+      darkMode:
+        light: "#091a30"
+        lightgray: "#253d5b"
+        gray: "#9aafca"
+        darkgray: "#cbdcf2"
+        dark: "#f6f1df"
+        secondary: "#a7cafa"
+        tertiary: "#ff9a74"
+        highlight: "#e0552f25"
+        textHighlight: "#c9542f55"
     typography:
       header: system-ui
       body: system-ui
@@ -20,16 +41,19 @@ plugins:
     enabled: false
   - source: "@quartz-community/note-properties"
     enabled: false
-  - source: "@quartz-themes/core"
+  - source: "@quartz-community/explorer"
+    enabled: false
+  - source: "@quartz-community/graph"
+    enabled: false
+  - source: "@quartz-community/reader-mode"
+    enabled: false
+  - source: "@quartz-community/spacer"
+    enabled: false
+  - source: "@quartz-community/article-title"
+    layout:
+      condition: not-index
+  - source: "@quartz-community/content-meta"
+    layout:
+      condition: not-index
+  - source: "@quartz-community/tag-list"
     enabled: true
-    options:
-      theme: Catppuccin
-      version: "0.4.52"
-      mode: both
-      styleSettings:
-        catppuccin-theme-settings@@catppuccin-theme-dark: ctp-mocha
-  - source: "@quartz-community/syntax-highlighting"
-    options:
-      theme:
-        light: catppuccin-latte
-        dark: catppuccin-mocha

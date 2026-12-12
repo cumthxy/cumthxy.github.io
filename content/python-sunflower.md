@@ -1,6 +1,7 @@
 ---
 title: 用 Python 种一朵向日葵
 date: 2026-12-12
+featured: true
 description: 每次只转动一点点，把 800 个圆点排成一朵花。用 Python 标准库画两张 SVG，看看 135° 和黄金角的区别。
 tags:
   - Python
