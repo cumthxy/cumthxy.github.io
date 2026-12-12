@@ -1,3 +1,115 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+body {
+  background:
+    linear-gradient(155deg, color-mix(in srgb, var(--secondary) 11%, var(--light)), transparent 65%)
+      fixed,
+    var(--light);
+}
+
+article p,
+article li {
+  line-height: 1.95;
+}
+
+article h2 {
+  border-left: 4px solid var(--tertiary);
+  padding-left: 0.6em;
+  font-size: 1.35rem;
+}
+
+.graph-outer,
+.search-button,
+article blockquote {
+  background: color-mix(in srgb, var(--light) 92%, white);
+  border-radius: 14px;
+}
+
+body[data-slug="index"] {
+  .page-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: clamp(1.5rem, 5vw, 3rem) 0 8rem;
+    background:
+      radial-gradient(circle at 78% 43%, #fff3c4 0 8%, transparent 8.3%),
+      linear-gradient(170deg, #99cfc8, #ffdeb2 62%, #ed986d);
+    box-shadow: 0 12px 32px #102e3615;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(#96b6ac, #467e7c);
+      clip-path: polygon(
+        0 41%,
+        12% 56%,
+        18% 53%,
+        29% 64%,
+        45% 44%,
+        50% 50%,
+        55% 47%,
+        72% 66%,
+        89% 48%,
+        100% 56%,
+        100% 100%,
+        0 100%
+      );
+    }
+
+    &::after {
+      background: linear-gradient(155deg, #4e9990, #103e46);
+      clip-path: polygon(
+        0 54%,
+        10% 61%,
+        16% 60%,
+        36% 81%,
+        47% 75%,
+        59% 85%,
+        78% 68%,
+        83% 70%,
+        100% 51%,
+        100% 100%,
+        0 100%
+      );
+    }
+
+    .article-title {
+      color: #123f43;
+      margin: 0 0 0 7%;
+      letter-spacing: 0.12em;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+    }
+
+    .content-meta {
+      display: none;
+    }
+  }
+
+  article blockquote {
+    border: 1px solid var(--lightgray);
+    padding: 1.25rem;
+    box-shadow: 0 8px 22px #102e360a;
+
+    a.internal {
+      background: none;
+      padding: 0;
+      font-size: 1.2rem;
+    }
+
+    > :last-child {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+  }
+}
+
+.page-title {
+  font-size: 1.4rem;
+  @media all and ($mobile) {
+    font-size: clamp(0.95rem, 4vw, 1.35rem);
+  }
+}

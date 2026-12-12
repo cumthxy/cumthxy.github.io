@@ -6,6 +6,23 @@ configuration:
   analytics: null
   theme:
     fontOrigin: local
+    colors:
+      lightMode:
+        light: "#f6f4ed"
+        lightgray: "#d8dfd9"
+        gray: "#576e6c"
+        darkgray: "#364c4c"
+        dark: "#143d40"
+        secondary: "#096962"
+        tertiary: "#a54726"
+      darkMode:
+        light: "#102527"
+        lightgray: "#30494a"
+        gray: "#a2bdb7"
+        darkgray: "#d2dfdb"
+        dark: "#f3f5eb"
+        secondary: "#8edccd"
+        tertiary: "#ffb588"
     typography:
       header: system-ui
       body: system-ui
@@ -17,4 +34,6 @@ plugins:
         GitHub: https://github.com/cumthxy
         Discord Community: null
   - source: "@quartz-community/og-image"
+    enabled: false
+  - source: "@quartz-community/note-properties"
     enabled: false
